@@ -5,7 +5,7 @@ import {
   FaBasketball, FaBookOpen, FaExpand, FaGift, FaGraduationCap,
   FaCalculator, FaLanguage, FaHandshake, FaHeart, FaIdCard, FaLock, FaReceipt,
   FaShieldHeart, FaTicket, FaUser, FaUserCheck, 
-  FaChevronLeft, FaChevronRight, FaClock, FaFilm, FaBolt, FaKeyboard, FaBrain, FaMusic, FaArrowPointer, FaBowlFood, FaGlassWater, FaCandyCane, FaPlay, FaCircleInfo,
+  FaChevronLeft, FaChevronRight, FaClock, FaFilm, FaBolt, FaKeyboard, FaBrain, FaMusic, FaArrowPointer, FaBowlFood, FaGlassWater, FaCandyCane, FaPlay,
 } from "react-icons/fa6";
 import "./deck.css";
 
@@ -150,6 +150,7 @@ const SLIDES: (() => ReactNode)[] = [
           <span key={i} className="float-heart" style={{ left: 300 + ((i * 37) % 130), animationDelay: `${2 + i * 0.4}s` }}><FaHeart /></span>
         ))}
       </A>
+      <A fx="up" d={2.6} className="signup"><FaTicket />Хүүхдүүд манай вэбсайтад бүртгүүлэхдээ төлбөр төлнө, тэндээс ашиг олно</A>
       <div className="safety">
         <A fx="fade" d={1.6}><h3>Аюулгүй байдал</h3></A>
         {[[<FaIdCard key="i" />, "Зөвхөн манай сургуулийн баталгаажсан сурагчид"], [<FaHandshake key="i" />, "Хоёр талын зөвшөөрөл заавал шаардана"], [<FaLock key="i" />, "Утасны дугаар, гэрийн хаяг харагдахгүй"], [<FaUserCheck key="i" />, "Профайл бүрийг багш хянана"]].map(([icon, t], i) => (
@@ -203,7 +204,6 @@ const SLIDES: (() => ReactNode)[] = [
           <div key={row} className="seats">{Array.from({ length: 7 - row }, (_, i) => <i key={i} />)}</div>
         ))}
       </A>
-      <A fx="up" d={2.1} className="license"><FaCircleInfo />Киног олон нийтэд үзүүлэх эрхийн зөвшөөрлийг шийдэх шаардлагатай.</A>
     </>
   ),
   // Money flow

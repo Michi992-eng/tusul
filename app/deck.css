@@ -197,12 +197,12 @@
 .card.solid h3 { font-size: 23px; }
 
 /* ---------- movie night ---------- */
-.movie-text { position: absolute; left: 70px; top: 205px; width: 590px; padding: 26px 30px; }
+.movie-text { position: absolute; left: 70px; top: 230px; width: 590px; padding: 26px 30px; }
 .card.movie-text p { font-size: 20px; }
 .card.movie-text p + p { margin-top: 14px; }
-.income { position: absolute; left: 70px; top: 455px; width: 590px; display: flex; justify-content: space-between; }
+.income { position: absolute; left: 70px; top: 490px; width: 590px; display: flex; justify-content: space-between; }
 .source { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 104px; font-size: 16px; font-weight: 700; }
-.cinema { position: absolute; left: 700px; top: 205px; width: 510px; height: 365px; overflow: hidden; border-radius: 26px; background: linear-gradient(#4a3035, #2e1c21); box-shadow: 0 22px 50px #7a3f4c40; }
+.cinema { position: absolute; left: 700px; top: 230px; width: 510px; height: 365px; overflow: hidden; border-radius: 26px; background: linear-gradient(#4a3035, #2e1c21); box-shadow: 0 22px 50px #7a3f4c40; }
 .screen { position: absolute; left: 45px; top: 34px; width: 420px; height: 190px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, #fff4ea, #f0c3c4); color: #c25b72; font-size: 62px; animation: flicker 2.6s ease-in-out infinite; }
 .screen svg { animation: beat 1.8s ease-in-out infinite; }
 .beam { position: absolute; left: 45px; top: 224px; width: 420px; height: 141px; background: linear-gradient(#ffe9d64d, transparent); clip-path: polygon(0 0, 100% 0, 58% 100%, 42% 100%); animation: flicker 2.6s ease-in-out infinite; }
@@ -210,7 +210,6 @@
 .seats + .seats { bottom: -8px; }
 .seats i { width: 50px; height: 56px; border-radius: 22px 22px 8px 8px; background: #c25b72; }
 .seats + .seats i { background: #96687e; }
-.license { position: absolute; left: 70px; top: 600px; width: 1140px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 14px 20px; border: 1px dashed #c25b72; border-radius: 16px; background: #fffaf4; color: #a4455d; font-size: 18px; font-weight: 700; }
 @keyframes flicker { 50% { opacity: .82; } }
 
 /* ---------- games ---------- */
@@ -220,3 +219,9 @@
 .card.game h3 { margin: 0 0 8px; font-size: 23px; white-space: nowrap; }
 .card.game p { font-size: 18px; }
 .games-intro { position: absolute; left: 70px; top: 95px; width: 1040px; font-family: var(--font-lora), Georgia, serif; font-size: 28px; font-weight: 700; color: #a4455d; }
+
+/* ---------- website sign-up fee ---------- */
+.browser { height: 390px; }
+.profile { top: 82px; height: 285px; }
+.signup { position: absolute; left: 70px; top: 618px; width: 730px; height: 68px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 22px; border-radius: 40px; background: #c25b72; color: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 14px 30px #c25b7244; }
+.signup svg { flex: none; font-size: 26px; }
