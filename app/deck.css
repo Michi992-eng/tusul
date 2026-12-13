@@ -27,8 +27,8 @@
 .fx-drop { animation-name: drop; animation-duration: 1.1s; animation-timing-function: linear; }
 
 /* cover */
-.cover { position: absolute; left: 80px; top: 140px; width: 660px; }
-.cover h1 { font-size: 104px; line-height: 1.05; font-weight: 900; }
+.cover { position: absolute; left: 80px; top: 100px; width: 660px; }
+.cover h1 { font-size: 98px; line-height: 1.05; font-weight: 900; }
 .line { display: block; white-space: nowrap; }
 .letter { display: inline-block; animation: letter .7s cubic-bezier(.3,1.6,.5,1) both; }
 .lead { margin-top: 30px; font-size: 28px; line-height: 1.5; color: #eef0ff; }
@@ -45,7 +45,7 @@
 .card.solid { text-align: center; padding: 40px 22px 56px; color: #14163a; }
 .card.solid p { color: #14163a; }
 .spin-in { animation: spin-in 1s cubic-bezier(.2,.8,.2,1) both; }
-.punch { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 32px; font-weight: 800; color: #ffc93c; }
+.punch { position: absolute; left: 0; right: 0; bottom: 45px; text-align: center; font-size: 30px; font-weight: 800; color: #ffc93c; }
 
 /* basketball */
 .step { position: absolute; left: 70px; width: 540px; display: flex; gap: 24px; align-items: center; }
@@ -96,16 +96,6 @@
 .arrow { width: 165px; text-align: center; font-size: 70px; color: #ffc93c; margin-top: 45px; }
 .arrow span { display: inline-block; animation: nudge 1.1s ease-in-out infinite alternate; }
 
-/* target chart */
-.chart { position: absolute; left: 70px; top: 190px; width: 800px; height: 470px; display: flex; gap: 30px; align-items: flex-end; }
-.col { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.val { font-size: 18px; font-weight: 700; margin-bottom: 10px; }
-.bar { width: 120px; border-radius: 14px 14px 4px 4px; transform-origin: bottom; animation: grow 1.2s cubic-bezier(.3,1.3,.5,1) both; }
-.col b { margin-top: 14px; font-size: 18px; }
-.col small { margin-top: 6px; font-size: 13px; color: #c9ccf5; }
-.total { position: absolute; left: 920px; top: 280px; width: 300px; padding: 36px 0; display: flex; flex-direction: column; align-items: center; gap: 12px; border-radius: 26px; background: #ff7a1a; color: #14163a; font-size: 20px; }
-.total strong { font-size: 40px; font-variant-numeric: tabular-nums; }
-
 /* roadmap */
 .track { position: absolute; left: 150px; right: 150px; top: 355px; height: 8px; border-radius: 8px; background: linear-gradient(90deg, #2ec4b6, #ffc93c, #ff7a1a, #ff4f8b); transform-origin: left; animation: grow-x 2.2s ease-in-out .3s both; }
 .milestone { position: relative; flex: 1; text-align: center; }
@@ -141,7 +131,6 @@
 @keyframes develop { from { filter: brightness(.15) saturate(0); } }
 @keyframes flash { 0% { opacity: 0; } 20% { opacity: .9; } 100% { opacity: 0; } }
 @keyframes nudge { to { transform: translateX(18px); } }
-@keyframes grow { from { transform: scaleY(0); } }
 @keyframes grow-x { from { transform: scaleX(0); } }
 @keyframes confetti { from { opacity: 1; transform: translateY(0) rotate(0); } to { opacity: .8; transform: translateY(760px) rotate(720deg); } }
 
@@ -151,4 +140,9 @@
 }
 
 .deck h3 { font-weight: 800; }
-.cover .lead { max-width: 560px; }
+.cover .lead { max-width: 640px; font-size: 25px; }
+.card.solid h3 { font-size: 23px; }
+
+.who { position: absolute; left: 70px; top: 520px; font-size: 26px; font-weight: 800; color: #ffc93c; }
+.hours { position: absolute; left: 70px; top: 578px; display: flex; align-items: center; gap: 18px; padding: 20px 38px; border-radius: 50px; background: #ff7a1a; color: #14163a; font-size: 28px; font-weight: 800; }
+.cap { top: 260px; }

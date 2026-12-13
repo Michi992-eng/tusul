@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import {
-  FaBasketball, FaBookOpen, FaBoxOpen, FaCameraRetro, FaExpand, FaFaceLaughBeam, FaGift, FaGraduationCap,
-  FaHandHoldingHeart, FaHandshake, FaHeart, FaHeartCrack, FaIdCard, FaLock, FaPalette, FaReceipt,
-  FaShieldHalved, FaShieldHeart, FaStar, FaTicket, FaUser, FaUserCheck, FaUserShield, FaUsers,
-  FaChevronLeft, FaChevronRight,
+  FaBasketball, FaBookOpen, FaCameraRetro, FaExpand, FaFaceLaughBeam, FaGift, FaGraduationCap,
+  FaCalculator, FaLanguage, FaHandshake, FaHeart, FaIdCard, FaLock, FaReceipt,
+  FaShieldHeart, FaStar, FaTicket, FaUser, FaUserCheck, FaUsers,
+  FaChevronLeft, FaChevronRight, FaClock,
 } from "react-icons/fa6";
 import "./deck.css";
 
@@ -37,39 +37,13 @@ function Badge({ color, size = 90, ink = "#fff", children }: { color: string; si
   return <span className="badge" style={{ background: color, color: ink, width: size, height: size, fontSize: size * 0.48 }}>{children}</span>;
 }
 
-function CountUp({ to }: { to: number }) {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    let frame = 0, start = 0;
-    const tick = (t: number) => {
-      start ||= t;
-      const p = Math.min((t - start) / 1800, 1);
-      setN(Math.round(to * (1 - (1 - p) ** 3)));
-      if (p < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [to]);
-  return <>{n.toLocaleString("en-US")} ₮</>;
-}
-
-/* Sample numbers: replace with the real fees and sign-ups. */
-const PLAN = [
-  { name: "3×3 Basketball", count: 20, unit: "teams", fee: 40000, color: ORANGE },
-  { name: "Kids' Course", count: 30, unit: "students", fee: 20000, color: TEAL },
-  { name: "Prom Match", count: 100, unit: "members", fee: 5000, color: PINK },
-  { name: "Polaroid Booth", count: 150, unit: "photos", fee: 5000, color: PURPLE },
-];
-const TOTAL = PLAN.reduce((sum, p) => sum + p.count * p.fee, 0);
-const MAX = Math.max(...PLAN.map((p) => p.count * p.fee));
-
 const SLIDES: (() => ReactNode)[] = [
   // Cover
   () => (
     <>
-      <div className="cover">
+      <div className="cover" style={{ top: 195 }}>
         <h1>
-          {["BE THEIR", "SHIELD"].map((line, l) => (
+          {["ТЭДНИЙ", "БАМБАЙ", "БОЛЪЁ"].map((line, l) => (
             <span key={line} className="line">
               {[...line].map((c, i) => (
                 <span key={i} className="letter" style={{ animationDelay: `${l * 0.4 + i * 0.06}s` }}>{c === " " ? " " : c}</span>
@@ -77,7 +51,6 @@ const SLIDES: (() => ReactNode)[] = [
             </span>
           ))}
         </h1>
-        <A d={1.2} className="lead">Raising money for kids who have no one to protect them</A>
       </div>
       {[[<FaBasketball key="a" />, INDIGO], [<FaBookOpen key="b" />, TEAL], [<FaHeart key="c" />, PINK], [<FaCameraRetro key="d" />, PURPLE]].map(([icon, color], i) => (
         <div key={i} className="orbit" style={{ animationDelay: `${-i * 4}s` }}>
@@ -86,36 +59,16 @@ const SLIDES: (() => ReactNode)[] = [
       ))}
     </>
   ),
-  // Problem
-  () => (
-    <>
-      <Head title="Some kids face the world alone" sub="No parent or guardian standing between them and harm" />
-      <div className="row" style={{ top: 220 }}>
-        {[
-          [<FaUserShield key="i" />, PINK, "Nobody to call", "When something goes wrong, there is no trusted adult to call"],
-          [<FaBoxOpen key="i" />, ORANGE, "Missing the basics", "Warm clothes, school supplies and good food are not guaranteed"],
-          [<FaHeartCrack key="i" />, PURPLE, "Feeling forgotten", "Every child needs to hear that someone is on their side"],
-        ].map(([icon, color, h, t], i) => (
-          <A key={i} fx="flip" d={0.5 + i * 0.3} className="card">
-            <Badge color={color as string}>{icon}</Badge>
-            <h3>{h}</h3>
-            <p>{t}</p>
-          </A>
-        ))}
-      </div>
-      <A fx="wipe" d={1.6} className="punch">We want to be their shield.</A>
-    </>
-  ),
   // Overview
   () => (
     <>
-      <Head title="Four events, one mission" sub="Everyone who joins pays a participation fee" />
+      <Head title="Дөрвөн арга хэмжээ, нэг зорилго" sub="Оролцогч бүр оролцооны хураамж төлнө" />
       <div className="row" style={{ top: 225 }}>
         {[
-          [<FaBasketball key="i" />, ORANGE, "3×3 Basketball", "Teams compete on a half court"],
-          [<FaBookOpen key="i" />, TEAL, "Kids' Course", "Lessons for elementary school students"],
-          [<FaHeart key="i" />, PINK, "Prom Match", "A website to find your prom date"],
-          [<FaCameraRetro key="i" />, PURPLE, "Polaroid Booth", "Instant photos you can take home"],
+          [<FaBasketball key="i" />, ORANGE, "3×3 сагс", "Сагсан бөмбөгийн тэмцээн"],
+          [<FaBookOpen key="i" />, TEAL, "Сургалт", "1–5-р ангийн хоцрогдол арилгах хичээл"],
+          [<FaHeart key="i" />, PINK, "Үдэшлэгийн хос", "Үдэшлэгийн хосоо олох вэбсайт"],
+          [<FaCameraRetro key="i" />, PURPLE, "Polaroid зураг", "Шууд хэвлэгдэх дурсгалын зураг"],
         ].map(([icon, color, h, t], i) => (
           <A key={i} fx="up" d={0.4 + i * 0.2} className="card solid" style={{ background: color as string }}>
             <div className="spin-in" style={{ animationDelay: `${0.8 + i * 0.2}s` }}><Badge color="#fff" ink={color as string} size={130}>{icon}</Badge></div>
@@ -129,15 +82,15 @@ const SLIDES: (() => ReactNode)[] = [
   // Basketball
   () => (
     <>
-      <Head title="1. 3×3 Basketball Competition" sub="Play hard. Give back." />
-      {[["Sign up", "Build a team of up to 4 players and pay the team fee"], ["Compete", "Fast half-court games, three against three"], ["Celebrate", "Winners get a prize, the kids get support"]].map(([h, t], i) => (
-        <A key={h} fx="left" d={0.4 + i * 0.3} className="step" style={{ top: 220 + i * 135 }}>
+      <Head title="1. 3×3 сагсан бөмбөгийн тэмцээн" sub="Шударгаар өрсөлдөж, сайн үйлд нэгдэе" />
+      {[["Бүртгүүлэх", "4 хүртэл тоглогчтой баг бүрдүүлж, багийн хураамж төлнө"], ["Өрсөлдөх", "3×3 тэмцээн явагдана"], ["Баяраа тэмдэглэх", "Ялагчид шагнал, хүүхдүүд дэмжлэг хүртэнэ"], ["Зураг авахуулах", "Тэмцээний үеэр Polaroid зураг дарна"]].map(([h, t], i) => (
+        <A key={h} fx="left" d={0.4 + i * 0.3} className="step" style={{ top: 208 + i * 115 }}>
           <Badge color={ORANGE} ink="#14163a" size={76}><b style={{ fontSize: 30 }}>{i + 1}</b></Badge>
           <div><h3>{h}</h3><p>{t}</p></div>
         </A>
       ))}
       <A fx="zoom" d={0.3} className="court">
-        <svg viewBox="0 0 540 440" width="540" height="440" fill="none" stroke="#fff" strokeWidth="4" role="img" aria-label="Basketball court">
+        <svg viewBox="0 0 540 440" width="540" height="440" fill="none" stroke="#fff" strokeWidth="4" role="img" aria-label="Сагсан бөмбөгийн талбай">
           <rect className="draw" x="25" y="25" width="490" height="390" pathLength="1" />
           <rect className="draw" x="185" y="225" width="170" height="190" pathLength="1" />
           <circle className="draw" cx="270" cy="225" r="85" pathLength="1" />
@@ -151,31 +104,32 @@ const SLIDES: (() => ReactNode)[] = [
   // Course
   () => (
     <>
-      <Head title="2. Course for Elementary Students" sub="Older students teach, younger students shine" />
+      <Head title="2. Хоцрогдол арилгах сургалт" sub="1–5 дугаар ангийн сурагчдад чиглэсэн" />
       {[
-        [<FaShieldHalved key="i" />, TEAL, "Staying safe", "Knowing who to ask for help and how to speak up"],
-        [<FaHandHoldingHeart key="i" />, PINK, "Kindness", "Friendship, teamwork and standing up for others"],
-        [<FaPalette key="i" />, YELLOW, "Creativity", "Drawing, crafts and games that build confidence"],
+        [<FaCalculator key="i" />, TEAL, "Математикийн суурь чадвар", "Суурь чадварыг сайжруулж, хичээлийн хоцрогдлыг арилгана"],
+        [<FaLanguage key="i" />, PINK, "Англи хэлний хэрэглээ", "Англи хэлний хэрэглээний мэдлэгийг нэмэгдүүлнэ"],
       ].map(([icon, color, h, t], i) => (
-        <A key={i} fx="left" d={0.4 + i * 0.35} className="lesson" style={{ top: 220 + i * 145, left: 70 + i * 70 }}>
+        <A key={i} fx="left" d={0.4 + i * 0.35} className="lesson" style={{ top: 215 + i * 145, left: 70 + i * 70 }}>
           <Badge color={color as string} ink="#14163a" size={82}>{icon}</Badge>
           <div><h3>{h}</h3><p>{t}</p></div>
         </A>
       ))}
-      <A fx="drop" d={1.5} className="cap"><FaGraduationCap /></A>
+      <A fx="drop" d={1.2} className="cap"><FaGraduationCap /></A>
+      <A fx="wipe" d={1.3} className="who">Хэнд чиглэсэн бэ: 1–5-р ангийн хүүхдүүд</A>
+      <A fx="zoom" d={1.8} className="hours"><FaClock />Хичээлийн дараа 2 цаг тулж ажиллана</A>
     </>
   ),
   // Prom Match
   () => (
     <>
-      <Head title="3. Prom Match Website" sub="Find your prom partner and support a child" />
+      <Head title="3. Үдэшлэгийн хос олох вэбсайт" sub="Хосоо олж, хүүхдэд дэмжлэг үзүүлээрэй" />
       <A fx="up" d={0.3} className="browser">
-        <div className="url"><i /><i /><i />prommatch · find your prom partner</div>
+        <div className="url"><i /><i /><i />prommatch · үдэшлэгийн хосоо олоорой</div>
         <A fx="left" d={0.8} className="profile" style={{ left: 45 }}>
-          <Badge color={PURPLE} size={130}><FaUser /></Badge><h3>You</h3><p>Likes music and dancing</p>
+          <Badge color={PURPLE} size={130}><FaUser /></Badge><h3>Та</h3><p>Хөгжим, бүжигт дуртай</p>
         </A>
         <A fx="right" d={0.8} className="profile" style={{ right: 45 }}>
-          <Badge color={ORANGE} size={130}><FaUser /></Badge><h3>Your match</h3><p>Likes dancing and photos</p>
+          <Badge color={ORANGE} size={130}><FaUser /></Badge><h3>Таны хос</h3><p>Бүжиг, гэрэл зурагт дуртай</p>
         </A>
         <A fx="zoom" d={1.6} className="bigheart"><FaHeart /></A>
         {Array.from({ length: 8 }, (_, i) => (
@@ -183,8 +137,8 @@ const SLIDES: (() => ReactNode)[] = [
         ))}
       </A>
       <div className="safety">
-        <A fx="fade" d={1.6}><h3>Safe by design</h3></A>
-        {[[<FaIdCard key="i" />, "Verified students from our school only"], [<FaHandshake key="i" />, "Both people must say yes"], [<FaLock key="i" />, "No phone numbers or addresses shown"], [<FaUserCheck key="i" />, "A teacher moderates every profile"]].map(([icon, t], i) => (
+        <A fx="fade" d={1.6}><h3>Аюулгүй байдал</h3></A>
+        {[[<FaIdCard key="i" />, "Зөвхөн манай сургуулийн баталгаажсан сурагчид"], [<FaHandshake key="i" />, "Хоёр талын зөвшөөрөл заавал шаардана"], [<FaLock key="i" />, "Утасны дугаар, гэрийн хаяг харагдахгүй"], [<FaUserCheck key="i" />, "Профайл бүрийг багш хянана"]].map(([icon, t], i) => (
           <A key={i} fx="right" d={1.9 + i * 0.2} className="rule">
             <Badge color={INDIGO} size={54}>{icon}</Badge><p>{t}</p>
           </A>
@@ -195,23 +149,23 @@ const SLIDES: (() => ReactNode)[] = [
   // Polaroid
   () => (
     <>
-      <Head title="4. Polaroid Photo Booth" sub="Pay, pose and keep the memory" />
+      <Head title="4. Polaroid зургийн булан" sub="Зургаа авахуулж, дурсамжаа үлдээгээрэй" />
       <div className="flash" />
-      {[[<FaFaceLaughBeam key="i" />, TEAL, "Best friends", -8], [<FaUsers key="i" />, ORANGE, "Our team", 5], [<FaStar key="i" />, PURPLE, "Prom night", -4], [<FaHeart key="i" />, PINK, "For the kids", 8]].map(([icon, color, t, rot], i) => (
+      {[[<FaFaceLaughBeam key="i" />, TEAL, "Анд нөхөд", -8], [<FaUsers key="i" />, ORANGE, "Манай баг", 5], [<FaStar key="i" />, PURPLE, "Үдэшлэг", -4], [<FaHeart key="i" />, PINK, "Хүүхдүүддээ", 8]].map(([icon, color, t, rot], i) => (
         <A key={i} fx="polaroid" d={0.5 + i * 0.45} className="polaroid" style={{ left: 90 + i * 290, top: 235 + (i % 2) * 25, "--r": `${rot}deg` } as CSSProperties}>
           <div className="photo" style={{ background: color as string }}>{icon}</div>
           <span>{t}</span>
         </A>
       ))}
-      <A fx="wipe" d={2.6} className="punch">Set it up at the basketball games and at prom</A>
+      <A fx="wipe" d={2.6} className="punch">Сагсны тэмцээн болон үдэшлэг дээр байрлуулна</A>
     </>
   ),
   // Money flow
   () => (
     <>
-      <Head title="Where your fee goes" sub="Simple, open and easy to check" />
+      <Head title="Таны хураамж юунд зарцуулагдах вэ" sub="Энгийн, нээлттэй, хянахад хялбар" />
       <div className="flow">
-        {[[<FaTicket key="i" />, ORANGE, "You join", "Pay the fee for any of our four events"], [<FaReceipt key="i" />, PURPLE, "We cover costs", "Court, printing, film and materials"], [<FaGift key="i" />, PINK, "Kids get support", "Everything left goes to children in need"]].map(([icon, color, h, t], i) => (
+        {[[<FaTicket key="i" />, ORANGE, "Та оролцоно", "Дөрвөн арга хэмжээний аль нэгний хураамжийг төлнө"], [<FaReceipt key="i" />, PURPLE, "Зардлаа нөхнө", "Талбай, хэвлэл, зургийн хальс, материал"], [<FaGift key="i" />, PINK, "Хүүхдэд хүрнэ", "Үлдсэн бүх хөрөнгийг хүүхдүүдэд олгоно"]].map(([icon, color, h, t], i) => (
           <div key={i} className="flow-part">
             <A fx="zoom" d={0.4 + i * 0.8} className="node">
               <Badge color={color as string} size={190}>{icon}</Badge><h3>{h}</h3><p>{t}</p>
@@ -220,33 +174,16 @@ const SLIDES: (() => ReactNode)[] = [
           </div>
         ))}
       </div>
-      <A fx="up" d={2.6} className="punch">Our promise: we publish every amount we raise and spend</A>
-    </>
-  ),
-  // Target
-  () => (
-    <>
-      <Head title="Our fundraising target" sub="Sample plan: replace with our real fees and sign-ups" />
-      <div className="chart">
-        {PLAN.map((p, i) => (
-          <div key={p.name} className="col">
-            <A fx="fade" d={1 + i * 0.2} className="val">{(p.count * p.fee).toLocaleString("en-US")} ₮</A>
-            <div className="bar" style={{ height: (p.count * p.fee * 340) / MAX, background: p.color, animationDelay: `${0.4 + i * 0.2}s` }} />
-            <b>{p.name}</b>
-            <small>{p.count} {p.unit} × {p.fee.toLocaleString("en-US")} ₮</small>
-          </div>
-        ))}
-      </div>
-      <A fx="zoom" d={1} className="total"><span>Sample total</span><strong><CountUp to={TOTAL} /></strong><small>before costs</small></A>
+      <A fx="up" d={2.6} className="punch">Бидний амлалт: орлого, зарлагын дүн бүрийг ил тод тайлагнана</A>
     </>
   ),
   // Roadmap
   () => (
     <>
-      <Head title="How we make it happen" sub="Next steps for our team" />
+      <Head title="Хэрэгжүүлэх төлөвлөгөө" sub="Багийн дараагийн алхмууд" />
       <div className="track" />
       <div className="row" style={{ top: 310 }}>
-        {[["Prepare", "Get school approval and choose who receives the money", TEAL], ["Announce", "Share posters and open sign-ups", YELLOW], ["Run events", "Basketball, course, Prom Match and photo booth", ORANGE], ["Deliver", "Hand over support and report the results", PINK]].map(([h, t, color], i) => (
+        {[["Бэлтгэл", "Сургуулиас зөвшөөрөл авч, хандив хүлээн авагчийг тогтооно", TEAL], ["Сурталчилгаа", "Зурагт хуудас тарааж, бүртгэл нээнэ", YELLOW], ["Хэрэгжилт", "Сагс, сургалт, хос олох вэбсайт, зургийн булан", ORANGE], ["Тайлагнал", "Тусламжийг гардуулж, үр дүнг тайлагнана", PINK]].map(([h, t, color], i) => (
           <A key={h} fx="zoom" d={0.4 + i * 0.5} className="milestone">
             <Badge color={color} ink="#14163a" size={96}><b style={{ fontSize: 34 }}>{i + 1}</b></Badge><h3>{h}</h3><p>{t}</p>
           </A>
@@ -258,8 +195,8 @@ const SLIDES: (() => ReactNode)[] = [
   () => (
     <>
       <div className="cover">
-        <h1 style={{ fontSize: 92 }}>
-          {["Be someone's", "shield"].map((line, l) => (
+        <h1 style={{ fontSize: 86 }}>
+          {["Хэн нэгний", "бамбай", "болъё"].map((line, l) => (
             <span key={line} className="line">
               {[...line].map((c, i) => (
                 <span key={i} className="letter" style={{ animationDelay: `${l * 0.5 + i * 0.05}s` }}>{c === " " ? " " : c}</span>
@@ -267,8 +204,8 @@ const SLIDES: (() => ReactNode)[] = [
             </span>
           ))}
         </h1>
-        <A d={1.1} className="lead">Play. Learn. Match. Snap.<br />Every fee helps a child feel protected.</A>
-        <A fx="zoom" d={1.6} className="cta">Join us today</A>
+        <A d={1.1} className="lead">Тоглож, сурч, танилцаж, дурсамж үлдээгээрэй.<br />Хураамж бүр хүүхдийг хамгаалахад тусална.</A>
+        <A fx="zoom" d={1.6} className="cta">Өнөөдөр нэгдээрэй</A>
       </div>
       {Array.from({ length: 70 }, (_, i) => (
         <span key={i} className="confetti" style={{ left: (i * 137) % 1280, background: [ORANGE, YELLOW, PINK, TEAL, PURPLE][i % 5], animationDelay: `${(i % 23) * 0.17}s`, animationDuration: `${3 + (i % 7) * 0.4}s` }} />
@@ -325,15 +262,15 @@ export default function Deck() {
       <div className="stage" style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
         <div className="glow g1" />
         <div className="glow g2" />
-        <div className="shield" style={{ left: s.left, top: s.top, fontSize: s.size }}><FaShieldHeart aria-label="Shield with a heart" /></div>
+        <div className="shield" style={{ left: s.left, top: s.top, fontSize: s.size }}><FaShieldHeart aria-label="Зүрх бүхий бамбай" /></div>
         <section key={i} className="slide">{Slide()}</section>
       </div>
       <div className="progress" style={{ width: `${((i + 1) / SLIDES.length) * 100}%` }} />
       <nav onClick={(e) => e.stopPropagation()}>
-        <button onClick={() => go(i - 1)} disabled={i === 0} aria-label="Previous slide"><FaChevronLeft /></button>
+        <button onClick={() => go(i - 1)} disabled={i === 0} aria-label="Өмнөх слайд"><FaChevronLeft /></button>
         <span>{i + 1} / {SLIDES.length}</span>
-        <button onClick={() => go(i + 1)} disabled={i === SLIDES.length - 1} aria-label="Next slide"><FaChevronRight /></button>
-        <button onClick={fullscreen} aria-label="Full screen"><FaExpand /></button>
+        <button onClick={() => go(i + 1)} disabled={i === SLIDES.length - 1} aria-label="Дараагийн слайд"><FaChevronRight /></button>
+        <button onClick={fullscreen} aria-label="Бүтэн дэлгэц"><FaExpand /></button>
       </nav>
     </main>
   );
