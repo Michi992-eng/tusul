@@ -68,23 +68,6 @@
 .lesson { position: absolute; width: 780px; display: flex; gap: 26px; align-items: center; padding: 20px 26px; border-radius: 22px; background: #23265c; box-shadow: 0 14px 34px #0005; }
 .cap { position: absolute; right: 90px; top: 330px; font-size: 200px; line-height: 0; color: #ffc93c; }
 
-/* prom match */
-.browser { position: absolute; left: 70px; top: 210px; width: 730px; height: 440px; border-radius: 24px; background: #eef0ff; color: #14163a; }
-.url { display: flex; align-items: center; gap: 8px; margin: 18px 22px; padding: 10px 18px; border-radius: 30px; background: #fff; color: #3a3f85; font-size: 15px; }
-.url i { width: 11px; height: 11px; border-radius: 50%; background: #ff4f8b; }
-.url i:nth-child(2) { background: #ffc93c; }
-.url i:nth-child(3) { background: #2ec4b6; margin-right: 8px; }
-.profile { position: absolute; top: 90px; width: 260px; height: 315px; padding-top: 34px; text-align: center; border-radius: 22px; background: #fff; box-shadow: 0 12px 30px #0002; }
-.profile h3 { margin: 26px 0 10px; font-size: 25px; }
-.profile p { font-size: 16px; color: #3a3f85; }
-.bigheart { position: absolute; left: 313px; top: 185px; font-size: 104px; line-height: 0; color: #ff4f8b; filter: drop-shadow(0 8px 18px #ff4f8b88); }
-.bigheart svg { animation: beat .9s ease-in-out infinite; }
-.float-heart { position: absolute; top: 220px; color: #ff4f8b; font-size: 26px; animation: float 3s ease-out infinite both; }
-.safety { position: absolute; left: 840px; top: 215px; width: 380px; }
-.safety h3 { font-size: 30px; color: #ff4f8b; margin-bottom: 26px; }
-.rule { display: flex; gap: 18px; align-items: center; margin-bottom: 26px; }
-.rule p { font-size: 18px; line-height: 1.35; }
-
 /* money flow */
 .flow { position: absolute; left: 70px; right: 70px; top: 215px; display: flex; justify-content: space-between; }
 .flow-part { display: flex; align-items: flex-start; }
@@ -124,14 +107,13 @@
 @keyframes draw { from { stroke-dashoffset: 1; } }
 @keyframes shoot { from { offset-distance: 0%; } 80%, to { offset-distance: 100%; } }
 @keyframes swish { 0%, 76% { opacity: 0; translate: 0 20px; } 82% { opacity: 1; translate: 0 0; } 100% { opacity: 0; translate: 0 -50px; } }
-@keyframes float { 0% { opacity: 0; transform: translateY(0) scale(.5); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(-170px) scale(1.2); } }
 @keyframes nudge { to { transform: translateX(18px); } }
 @keyframes grow-x { from { transform: scaleX(0); } }
 @keyframes confetti { from { opacity: 1; transform: translateY(0) rotate(0); } to { opacity: .8; transform: translateY(760px) rotate(720deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   .deck *, .deck *::before { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
-  .confetti, .float-heart, .swish { display: none; }
+  .confetti, .swish { display: none; }
 }
 
 .deck h3 { font-weight: 800; }
@@ -168,14 +150,6 @@
 .swish { color: #fff2e2; }
 .cap { color: var(--rose); filter: drop-shadow(0 14px 22px #c25b7240); }
 .hours { background: var(--rose); color: #fff; box-shadow: 0 14px 30px #c25b7244; }
-.browser { background: #f3d9d6; color: var(--ink); box-shadow: 0 22px 50px #7a3f4c26; }
-.url, .profile { background: var(--surface); }
-.url, .profile p { color: var(--muted); }
-.url i { background: #d9828f; }
-.url i:nth-child(2) { background: #d99a7e; }
-.url i:nth-child(3) { background: #a98066; }
-.bigheart { color: var(--rose); filter: drop-shadow(0 8px 18px #c25b7266); }
-.float-heart, .safety h3 { color: var(--rose); }
 .arrow { color: #c9956f; }
 .punch { color: var(--rose-deep); font-family: var(--font-lora), Georgia, serif; }
 .track { background: linear-gradient(90deg, #a98066, #d99a7e, #c25b72, #d9828f); }
@@ -192,7 +166,6 @@
 .deck nav button { background: #3f2a2e14; }
 .card p, .card.solid p { font-size: 21px; }
 .node p, .milestone p { font-size: 20px; }
-.rule p { font-size: 19px; }
 .card.solid { padding-left: 16px; padding-right: 16px; }
 .card.solid h3 { font-size: 23px; }
 
@@ -211,17 +184,3 @@
 .seats i { width: 50px; height: 56px; border-radius: 22px 22px 8px 8px; background: #c25b72; }
 .seats + .seats i { background: #96687e; }
 @keyframes flicker { 50% { opacity: .82; } }
-
-/* ---------- games ---------- */
-.games { position: absolute; left: 70px; right: 70px; top: 215px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
-.card.game { display: flex; align-items: center; gap: 22px; height: 190px; box-sizing: border-box; padding: 24px; transition: translate .25s; }
-.card.game:hover { translate: 0 -8px; }
-.card.game h3 { margin: 0 0 8px; font-size: 23px; white-space: nowrap; }
-.card.game p { font-size: 18px; }
-.games-intro { position: absolute; left: 70px; top: 95px; width: 1040px; font-family: var(--font-lora), Georgia, serif; font-size: 28px; font-weight: 700; color: #a4455d; }
-
-/* ---------- website sign-up fee ---------- */
-.browser { height: 390px; }
-.profile { top: 82px; height: 285px; }
-.signup { position: absolute; left: 70px; top: 618px; width: 730px; height: 68px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 0 22px; border-radius: 40px; background: #c25b72; color: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 14px 30px #c25b7244; }
-.signup svg { flex: none; font-size: 26px; }

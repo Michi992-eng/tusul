@@ -2,10 +2,7 @@
 
 import { useCallback, useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import {
-  FaBasketball, FaBookOpen, FaExpand, FaGift, FaGraduationCap,
-  FaCalculator, FaLanguage, FaHandshake, FaHeart, FaIdCard, FaLock, FaReceipt,
-  FaShieldHeart, FaTicket, FaUser, FaUserCheck, 
-  FaChevronLeft, FaChevronRight, FaClock, FaFilm, FaBolt, FaKeyboard, FaBrain, FaMusic, FaArrowPointer, FaBowlFood, FaGlassWater, FaCandyCane, FaPlay,
+  FaBasketball, FaBookOpen, FaExpand, FaGift, FaGraduationCap, FaCalculator, FaLanguage, FaReceipt, FaShieldHeart, FaTicket, FaChevronLeft, FaChevronRight, FaClock, FaFilm, FaBowlFood, FaGlassWater, FaCandyCane, FaPlay,
 } from "react-icons/fa6";
 import "./deck.css";
 
@@ -67,8 +64,8 @@ const SLIDES: (() => ReactNode)[] = [
           ))}
         </h1>
       </div>
-      {[[<FaBasketball key="a" />, CLAY], [<FaBookOpen key="b" />, TAN], [<FaHeart key="c" />, BLUSH], [<FaFilm key="d" />, MAUVE]].map(([icon, color], i) => (
-        <div key={i} className="orbit" style={{ animationDelay: `${-i * 4}s` }}>
+      {[[<FaBasketball key="a" />, CLAY], [<FaBookOpen key="b" />, TAN], [<FaFilm key="c" />, MAUVE]].map(([icon, color], i) => (
+        <div key={i} className="orbit" style={{ animationDelay: `${(-i * 16) / 3}s` }}>
           <A fx="zoom" d={0.8 + i * 0.2}><Badge color={color as string} size={84}>{icon}</Badge></A>
         </div>
       ))}
@@ -82,7 +79,6 @@ const SLIDES: (() => ReactNode)[] = [
         {[
           [<FaBasketball key="i" />, ROSE, "3×3 сагс", "Сагсан бөмбөгийн тэмцээн"],
           [<FaBookOpen key="i" />, TAN, "Сургалт", "Бага ангийн хоцрогдол арилгах хичээл"],
-          [<FaHeart key="i" />, BLUSH, "Дотоод вэбсайт", "Ахлах сургуулийн доторх вэбсайт"],
           [<FaFilm key="i" />, MAUVE, "Movie night", "Хамтдаа кино үзэх үдэш"],
         ].map(([icon, color, h, t], i) => (
           <A key={i} fx="up" d={0.4 + i * 0.2} className="card solid">
@@ -133,59 +129,10 @@ const SLIDES: (() => ReactNode)[] = [
       <A fx="zoom" d={1.4} className="hours"><FaClock />Хичээлийн дараа 2 цаг тулж ажиллана</A>
     </>
   ),
-  // Prom Match
-  () => (
-    <>
-      <Head title="3. Ахлах сургуулийн дотоод вэбсайт" sub="Сургуулийнхаа сэнпай, кохай нартайгаа танилцах боломж" />
-      <A fx="up" d={0.3} className="browser">
-        <div className="url"><i /><i /><i />Ахлах сургуулийн доторх вэбсайт</div>
-        <A fx="left" d={0.8} className="profile" style={{ left: 45 }}>
-          <Badge color={MAUVE} size={130}><FaUser /></Badge><h3>Та</h3><p>Хөгжим, бүжигт дуртай</p>
-        </A>
-        <A fx="right" d={0.8} className="profile" style={{ right: 45 }}>
-          <Badge color={ROSE} size={130}><FaUser /></Badge><h3>Шинэ найз</h3><p>Бүжиг, гэрэл зурагт дуртай</p>
-        </A>
-        <A fx="zoom" d={1.6} className="bigheart"><FaHeart /></A>
-        {Array.from({ length: 8 }, (_, i) => (
-          <span key={i} className="float-heart" style={{ left: 300 + ((i * 37) % 130), animationDelay: `${2 + i * 0.4}s` }}><FaHeart /></span>
-        ))}
-      </A>
-      <A fx="up" d={2.6} className="signup"><FaTicket />Хүүхдүүд манай вэбсайтад бүртгүүлэхдээ төлбөр төлнө, тэндээс ашиг олно</A>
-      <div className="safety">
-        <A fx="fade" d={1.6}><h3>Аюулгүй байдал</h3></A>
-        {[[<FaIdCard key="i" />, "Зөвхөн манай сургуулийн баталгаажсан сурагчид"], [<FaHandshake key="i" />, "Хоёр талын зөвшөөрөл заавал шаардана"], [<FaLock key="i" />, "Утасны дугаар, гэрийн хаяг харагдахгүй"], [<FaUserCheck key="i" />, "Профайл бүрийг багш хянана"]].map(([icon, t], i) => (
-          <A key={i} fx="right" d={1.9 + i * 0.2} className="rule">
-            <Badge color={CLAY} size={54}>{icon}</Badge><p>{t}</p>
-          </A>
-        ))}
-      </div>
-    </>
-  ),
-  // Games
-  () => (
-    <>
-      <A d={0.2} className="games-intro">Дотоод вэбсайт дээр байрлаж болох тоглоомнууд</A>
-      <div className="games">
-        {[
-          [<FaBolt key="i" />, "Reaction Test", "Хариу үйлдлийн хурд"],
-          [<FaKeyboard key="i" />, "Typing Race", "Бичих хурд"],
-          [<FaBrain key="i" />, "Memory Test", "Ой тогтоолт"],
-          [<FaMusic key="i" />, "Guess the Song", "Дуу таах"],
-          [<FaArrowPointer key="i" />, "Aim Trainer", "Оновчтой дарах"],
-          [<FaCalculator key="i" />, "Speed Math", "Түргэн бодолт"],
-        ].map(([icon, h, t], i) => (
-          <A key={i} fx="up" d={0.4 + i * 0.15} className="card game">
-            <Badge color={[ROSE, TAN, BLUSH, MAUVE, PEACH, CLAY][i]} size={88}>{icon}</Badge>
-            <div><h3>{h}</h3><p>{t}</p></div>
-          </A>
-        ))}
-      </div>
-    </>
-  ),
   // Movie night
   () => (
     <>
-      <Head title="4. Movie Night" sub="Кино театрын уур амьсгалтай өдөрлөг" />
+      <Head title="3. Movie Night" sub="Кино театрын уур амьсгалтай өдөрлөг" />
       <A fx="left" d={0.4} className="card movie-text">
         <p>Сургуулийн заал эсвэл танхимыг кино театр шиг тохижуулж, найз нөхөд, хосууд ирж кино үздэг өдөрлөг зохион байгуулах.</p>
         <p>Тасалбараас гадна попкорн, ундаа, амттангаас ашиг олно.</p>
@@ -229,7 +176,7 @@ const SLIDES: (() => ReactNode)[] = [
       <Head title="Хэрэгжүүлэх төлөвлөгөө" sub="Багийн дараагийн алхмууд" />
       <div className="track" />
       <div className="row" style={{ top: 310 }}>
-        {[["Бэлтгэл", "Сургуулиас зөвшөөрөл авч, хандив хүлээн авагчийг тогтооно", TAN], ["Сурталчилгаа", "Зурагт хуудас тарааж, бүртгэл нээнэ", PEACH], ["Хэрэгжилт", "Сагс, сургалт, вэбсайт, movie night", ROSE], ["Тайлан", "Тусламжийг гардуулж, үр дүнг тайлагнана", BLUSH]].map(([h, t, color], i) => (
+        {[["Бэлтгэл", "Сургуулиас зөвшөөрөл авч, хандив хүлээн авагчийг тогтооно", TAN], ["Сурталчилгаа", "Зурагт хуудас тарааж, бүртгэл нээнэ", PEACH], ["Хэрэгжилт", "Сагс, сургалт, movie night", ROSE], ["Тайлан", "Тусламжийг гардуулж, үр дүнг тайлагнана", BLUSH]].map(([h, t, color], i) => (
           <A key={h} fx="zoom" d={0.4 + i * 0.5} className="milestone">
             <Badge color={color} ink="#fff" size={96}><b style={{ fontSize: 34 }}>{i + 1}</b></Badge><h3>{h}</h3><p>{t}</p>
           </A>
